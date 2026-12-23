@@ -1,0 +1,20 @@
+language: en          # en / zh；中英各一份就開兩個 job 資料夾
+target_role: ""       # 用嚟做檔名
+show_availability: false
+
+summary: ""           # 50–150 字，一段，唔用第一人稱
+summary_facts: []     # 摘要用到嘅數字來自邊啲 fact
+
+skills: []
+#  - {group: Systems, items: [SAP, Excel VBA]}    # 每項都要喺 profile.skills 有紀錄
+
+experience: []
+#  - ref: R1
+#    bullets:
+#      - text: ""
+#        facts: [F01]
+
+projects: []
+#  - ref: P1
+#    bullets:
+#      - {text: "", facts: [F09]}

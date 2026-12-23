@@ -1,0 +1,42 @@
+language: en
+target_role: Assistant Sales Operations Manager
+show_availability: true
+
+summary: >
+  Sales operations specialist in Hong Kong health and beauty distribution, covering 85 pharmacy stores and 24 in-store
+  promoters. Combines field supervision with Excel VBA automation: cut month-end closing from 5 to 3 working days and moved
+  promoter hours to stores with stronger sell-out. Built a weekly stock alert with
+  supply chain and daily price checks on e-commerce channels. Looking to run reporting and promoter deployment for a pharmacy channel.
+summary_facts: [F01, F02]
+
+skills:
+  - group: Sales Operations
+    items: [Promoter scheduling, Monthly settlement, Inventory control, Stakeholder management]
+  - group: Data & Systems
+    items: [Excel VBA, Excel (Pivot Table), SQL, Python, ERP]
+
+experience:
+  - ref: R1
+    bullets:
+      - text: Cut month-end closing time by 40% (5 to 3 working days) by building Excel VBA macros that consolidate 6 store reports and check control totals
+        facts: [F01]
+      - text: Reallocated 24 promoters across 85 stores using weekly sell-out data, contributing to 18% year on year growth in promoted SKUs
+        facts: [F02]
+      - text: Reduced campaign-week out-of-stock cases by approx. 25% by setting up a weekly inventory control alert on the top 40 SKUs with supply chain
+        facts: [F03]
+      - text: Tested order and pricing workflows for an ERP migration and wrote the user guides used in sales team training
+        facts: [F04]
+      - text: Ran daily price and promotion checks across 3 e-commerce channels, raising errors with retailers on the same day
+        facts: [F05]
+  - ref: R2
+    bullets:
+      - text: Supervised 7 merchandisers and introduced a store visit checklist that made visits comparable between districts
+        facts: [F06]
+      - text: Negotiated secondary display space in 12 stores by presenting category sales comparisons to key accounts
+        facts: [F07]
+
+projects:
+  - ref: P1
+    bullets:
+      - text: Built a demand forecasting model in Python and SQL on public visitor data, lowering error from 14.0% to 10.5% against a same-week-last-year baseline over a 26-week holdout
+        facts: [F08]

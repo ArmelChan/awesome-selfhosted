@@ -1,0 +1,4 @@
+# Real candidates' data must never be committed: this repository is public.
+/career-data/
+/.claude/skills/hk-career-consultant/examples/**/out/
+__pycache__/
