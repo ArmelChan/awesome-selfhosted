@@ -18,3 +18,10 @@ projects: []
 #  - ref: P1
 #    bullets:
 #      - {text: "", facts: [F09]}
+
+# 需要 LinkedIn 先填；Experience 會由上面自動產生，保證同 CV 一致。
+# linkedin:
+#   headline: ""          # 220 字元內：現職正式職銜 | 專長 | 行業
+#   about: |              # 頭兩三行先會直接顯示，放最強實績；可以用第一人稱
+#   top_skills: []        # 最多 5 項，要喺 profile.skills 有紀錄
+#   facts: []             # headline 同 about 用到嘅數字來源

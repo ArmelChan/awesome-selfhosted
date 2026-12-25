@@ -62,6 +62,8 @@ def test_demo_is_clean(case, capsys):
     ("Responsible for month-end closing in Excel VBA", "職責式開頭"),
     ("Built my Excel VBA macros for month-end closing", "第一人稱"),
     ("Built Excel VBA macros as a results-driven analyst", "results-driven"),
+    ("Built Excel VBA macros as a results-focused analyst", "results-focused"),
+    ("Built Excel VBA macros for [Target Company Name]", "待補數位"),
     ("Cut closing time by [INSERT METRIC: %] with Excel VBA", "待補數位"),
     ("Built Excel VBA macros feeding Power BI dashboards", "Power BI"),
 ])
@@ -173,6 +175,49 @@ def test_number_units():
     assert career.numbers("HK$1.2M").keys() == career.numbers("1,200,000").keys() == career.numbers("120萬").keys()
     assert career.numbers("12%").keys() != career.numbers("12").keys()
     assert not career.numbers("B2B in Q4")
+
+
+def test_placeholder_employer_blocks_final_cv(case, capsys):
+    edit(case / "profile.yaml", lambda d: d["roles"][0].update(company="[MISSING DATA: employer]"))
+    expect_fail(case, capsys, "employer")
+
+
+def test_years_claim_is_computed_from_dates(case, capsys):
+    ok = "Sales operations specialist with 8+ years of experience."
+    edit(job(case) / "cv.yaml", lambda d: d.update(summary=ok))
+    assert result(case, capsys)[0] == 0
+    edit(job(case) / "cv.yaml", lambda d: d.update(summary=ok.replace("8+", "15+")))
+    expect_fail(case, capsys, "15+ years")
+
+
+def test_plus_sign_on_exact_figure_warns(case, capsys):
+    bullet(case, "Cut month-end closing time by 40%+ with Excel VBA macros")
+    code, out = result(case, capsys)
+    assert code == 0 and "40%+" in out
+
+
+@pytest.mark.parametrize("change, fragment", [
+    ({"headline": "Sales Operations Lead | Hong Kong"}, "Lead"),
+    ({"headline": "x" * 221}, "上限 220"),
+    ({"about": "I grew sales by 77%."}, "77%"),
+    ({"top_skills": ["Power BI"]}, "Power BI"),
+])
+def test_linkedin_checks(case, capsys, change, fragment):
+    edit(job(case) / "cv.yaml", lambda d: d["linkedin"].update(change))
+    expect_fail(case, capsys, fragment)
+
+
+def test_linkedin_experience_matches_cv_and_failure_keeps_cv_final(case, capsys):
+    assert result(case, capsys, "build")[0] == 0
+    out = job(case) / "out"
+    cv_md = (out / "Sam_Demo_Assistant_Sales_Operations_Manager.md").read_text(encoding="utf-8")
+    li = (out / "linkedin.md").read_text(encoding="utf-8")
+    wanted = [x for x in cv_md.splitlines() if x.startswith(("### ", "- ", "Apr ", "Jul "))]
+    assert len(wanted) > 8 and all(x in li for x in wanted)
+    edit(job(case) / "cv.yaml", lambda d: d["linkedin"].update(headline="Sales Operations Lead"))
+    assert result(case, capsys, "build")[0] == 1
+    assert (out / "DRAFT_linkedin.md").exists() and not (out / "linkedin.md").exists()
+    assert (out / "Sam_Demo_Assistant_Sales_Operations_Manager.docx").exists()
 
 
 @pytest.mark.pdf

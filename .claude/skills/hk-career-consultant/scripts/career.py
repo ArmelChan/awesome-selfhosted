@@ -34,14 +34,16 @@ SOLE_VERBS = {"spearheaded", "headed", "owned", "pioneered", "directed"}
 WEAK_OPENERS = ("responsible for", "in charge of", "duties include", "helped with", "worked on",
                 "assisted in", "tasked with", "負責", "協助處理")
 CLICHES = ("good communicator", "team player", "can-do attitude", "hard working", "hard-working", "hardworking",
-           "self-starter", "results-driven", "result-driven", "results-oriented", "detail-oriented", "go-getter",
+           "self-starter", "results-driven", "result-driven", "results-oriented", "results-focused", "result-focused", "track record of success", "detail-oriented", "go-getter",
            "proven track record", "think outside the box", "dynamic professional", "passionate about",
            "seasoned professional", "leverage synergies", "積極主動", "勤奮好學", "具團隊精神")
 FIRST_PERSON = re.compile(r"(?<![A-Za-z/&.])(?:I|I'm|I've|my|My|me|we|We|our|Our)(?![A-Za-z/&.'])|(?<!自)我們?")
 HEDGE = re.compile(r"\b(?:approx(?:\.|imately)?|about|around|roughly|circa|estimated|nearly|over|c\.)|~|約|估算|大概", re.I)
 VAGUE_MULTIPLES = re.compile(r"\b(?:doubled|tripled|halved|quadrupled|dozens|hundreds|thousands|significant(?:ly)?|"
                              r"substantial(?:ly)?|numerous|various)\b", re.I)
-PLACEHOLDER = re.compile(r"\[(?:INSERT METRIC|MISSING DATA)[^\]]*\]")
+PLACEHOLDER = re.compile(r"\[[^\]]+\]")  # also catches template leftovers such as [Target Company Name]
+YEARS_CLAIM = re.compile(r"(\d+)\s*\+?\s*years?['’]?(?:\s+of)?(?:\s+[\w&/-]+){0,4}\s+experience|(\d+)\s*年(?:以上)?[^，。]{0,12}經驗", re.I)
+SENIOR_WORDS = ("Lead", "Manager", "Head", "Director", "Chief", "VP")
 ACRONYMS = {"KAM": "Key Account Management", "SSSG": "Same-Store Sales Growth", "UPT": "Units Per Transaction",
             "ATV": "Average Transaction Value", "CRM": "Customer Relationship Management",
             "EPOS": "Electronic Point of Sale", "VM": "Visual Merchandising", "NPS": "Net Promoter Score"}
@@ -167,7 +169,7 @@ class Audit:
 
     def blocks(self, interview: bool):
         """Interview problems must not hold back a clean CV, and the other way round."""
-        return any(r[0] == "FAIL" and (r[1].startswith("interview") == interview or r[1].startswith(("profile", "fact", "role")))
+        return any(r[0] == "FAIL" and not r[1].startswith("linkedin") and (r[1].startswith("interview") == interview or r[1].startswith(("profile", "fact", "role")))
                    for r in self.rows)
 
     def markdown(self):
@@ -442,9 +444,22 @@ def trace(text, ids, p, a, where, extra=(), spoken=False):
             a.fail(where, f"「{literal}」係估算，要加 approx. / 約")
 
 
-def language_checks(text, where, a):
+def trace_claims(text, ids, p, a, where):
+    """trace(), plus 'N years of experience' computed from the dates and 'N+' claims that overstate an exact figure."""
+    text = str(text or "")
+    total = years(p.data.get("roles") or [])
+    for m in YEARS_CLAIM.finditer(text):
+        if total < int(m.group(1) or m.group(2)):
+            a.fail(where, f"「{m.group(0)}」：按 profile 日期只計得 {total:.1f} 年")
+    text = YEARS_CLAIM.sub(" ", text)
+    trace(text, ids, p, a, where)
+    for m in re.finditer(r"\d[\d,.]*\s*(?:%|[KkMm](?![A-Za-z]))?\+", text):
+        a.warn(where, f"「{m.group(0)}」：有實數就寫實數，唔好加「+」")
+
+
+def language_checks(text, where, a, first_person_ok=False):
     low = text.lower()
-    if m := FIRST_PERSON.search(text):
+    if not first_person_ok and (m := FIRST_PERSON.search(text)):
         a.fail(where, f"用咗第一人稱「{m.group(0)}」")
     for c in CLICHES:
         if c in low:
@@ -469,6 +484,47 @@ def cv_text(cv, p=None):
     return flat(exp), flat(skills)
 
 
+def known_skills(p):
+    return {squash(n): s for s in p.data.get("skills") or [] for n in [s.get("name")] + (s.get("aliases") or [])}
+
+
+def check_linkedin(cv, p: Profile, a: Audit):
+    li, where = cv["linkedin"], "linkedin"
+    head, about, top = tidy(li.get("headline")), tidy(li.get("about")), li.get("top_skills") or []
+    for name, text, limit in (("headline", head, 220), ("about", about, 2600)):
+        if not text:
+            a.fail(f"{where}.{name}", f"[MISSING DATA: {name}]")
+        elif len(text) > limit:
+            a.fail(f"{where}.{name}", f"{len(text)} 字元，上限 {limit}")
+        language_checks(text, f"{where}.{name}", a, first_person_ok=True)
+        trace_claims(text, li.get("facts") or [], p, a, f"{where}.{name}")
+    held = " ".join(f"{r.get('title')} {r.get('title_market') or ''}" for r in p.data.get("roles") or [])
+    for w in SENIOR_WORDS:
+        if has_term(w, head) and not has_term(w, held):
+            a.fail(f"{where}.headline", f"「{w}」唔係任何一份工嘅職銜；想申請嘅職位寫 Open to …，唔好當成現職")
+    if len(top) > 5:
+        a.fail(f"{where}.top_skills", f"{len(top)} 項，上限 5 項")
+    for x in top:
+        if squash(x) not in known_skills(p):
+            a.fail(f"{where}.top_skills", f"「{x}」喺 profile.skills 冇紀錄")
+
+
+def linkedin_markdown(cv, p):
+    """Experience is generated from the same entries as the CV, so titles, dates and figures cannot drift apart."""
+    li, out = cv["linkedin"], ["# LinkedIn 更新稿", "", "逐欄複製；Experience 同 CV 用同一份資料產生。", ""]
+    out += [f"## Headline（{len(tidy(li.get('headline')))}/220）", "", tidy(li.get("headline")), "",
+            f"## About（{len(tidy(li.get('about')))}/2600）", "", str(li.get("about") or "").strip(), "",
+            "## Top skills", "", *[f"- {x}" for x in li.get("top_skills") or []], ""]
+    keep = False
+    lines = []
+    for k, v in cv_blocks(cv, p):
+        if k == "h1":
+            keep = v in (LABELS[cv.get("language", "en")][x] for x in ("experience", "projects"))
+        if keep:
+            lines.append((k, v))
+    return "\n".join(out) + cv_markdown(lines)
+
+
 def check_cv(cv, p: Profile, jd, a: Audit):
     lang = cv.get("language", "en")
     if lang not in LABELS:
@@ -482,7 +538,7 @@ def check_cv(cv, p: Profile, jd, a: Audit):
     if summary and not low <= size <= high:
         a.warn("cv.summary", f"{size} 字，建議 {low}–{high}")
     language_checks(summary, "cv.summary", a)
-    trace(summary, cv.get("summary_facts") or [], p, a, "cv.summary")
+    trace_claims(summary, cv.get("summary_facts") or [], p, a, "cv.summary")
 
     openers, used = {}, set(cv.get("summary_facts") or [])
     listed = [e.get("ref") for e in cv.get("experience") or []]
@@ -513,7 +569,7 @@ def check_cv(cv, p: Profile, jd, a: Audit):
                     c = f.get("contribution")
                     if (c in ("contributed", "supported") and verb in LEAD_VERBS) or (c == "co-led" and verb in SOLE_VERBS):
                         a.fail(where, f"動詞 '{verb}' 誇大咗角色，{i} 紀錄係 {c}")
-                trace(t, ids, p, a, where)
+                trace_claims(t, ids, p, a, where)
                 language_checks(t, where, a)
                 if t.lower().startswith(WEAK_OPENERS):
                     a.fail(where, "職責式開頭，改用動詞 + 結果")
@@ -524,10 +580,7 @@ def check_cv(cv, p: Profile, jd, a: Audit):
                     if verb in openers:
                         a.warn(where, f"開頭動詞 '{verb}' 同 {openers[verb]} 重複")
                     openers.setdefault(verb, where)
-    known = {}
-    for s in p.data.get("skills") or []:
-        for n in [s.get("name")] + (s.get("aliases") or []):
-            known[squash(n)] = s
+    known = known_skills(p)
     for g in cv.get("skills") or []:
         for item in g.get("items") or []:
             s = known.get(squash(item))
@@ -535,6 +588,8 @@ def check_cv(cv, p: Profile, jd, a: Audit):
                 a.fail("cv.skills", f"「{item}」喺 profile.skills 冇紀錄")
             elif not s.get("evidence"):
                 a.warn("cv.skills", f"「{item}」冇事例支持，面試會被追問")
+    if cv.get("linkedin"):
+        check_linkedin(cv, p, a)
     exp, skl = cv_text(cv, p)
     full = f"{summary} {exp} {skl}"
     for short, long in ACRONYMS.items():
@@ -573,9 +628,8 @@ def cv_blocks(cv, p: Profile):
             title = pick(item, "title" if kind == "roles" else "name", lang)
             if item.get("title_market"):
                 title += f" ({item['title_market']})"
-            out.append(("h2", " | ".join(x for x in (title, pick(item, "company", lang), span(item, lang)) if x)))
-            if pick(item, "context", lang):
-                out.append(("sub", pick(item, "context", lang)))
+            out.append(("h2", " | ".join(x for x in (title, pick(item, "company", lang)) if x)))
+            out.append(("sub", " | ".join(x for x in (span(item, lang), pick(item, "context", lang)) if x)))
             out += [("bullet", tidy(b.get("text"))) for b in e.get("bullets") or []]
     edu = [" | ".join(x for x in (pick(e, "name", lang), pick(e, "institution", lang), str(e.get("year") or "")) if x)
            for k in ("education", "certifications") for e in d.get(k) or []]
@@ -587,6 +641,14 @@ def cv_blocks(cv, p: Profile):
     if cv.get("show_availability") and person.get("availability"):
         out.append(("p", f"{L['availability']}{L['colon']}{pick(person, 'availability', lang)}"))
     return out
+
+
+def check_leftovers(blocks, a: Audit):
+    """Names, employers and dates come from the profile, so bullets alone do not cover every placeholder."""
+    for k, v in blocks:
+        for m in PLACEHOLDER.finditer(flat(v)):
+            if k not in ("p", "bullet"):  # summary and bullets are already checked in place
+                a.fail("cv", f"仲有待補資料：{m.group(0)}")
 
 
 def cv_markdown(blocks):
@@ -849,7 +911,8 @@ def run(job: Path, write: bool) -> int:
         out.mkdir(exist_ok=True)
     if cv and cv.get("language", "en") in LABELS:
         blocks = cv_blocks(cv, p)
-        name = "_".join(x for x in (slug((p.data.get("person") or {}).get("name")), slug(cv.get("target_role"))) if x) or "CV"
+        check_leftovers(blocks, a)
+        name = "_".join(x for x in (slug(PLACEHOLDER.sub("", str((p.data.get("person") or {}).get("name") or ""))) or "CV", slug(cv.get("target_role"))) if x) or "CV"
         with tempfile.TemporaryDirectory() as tmp:
             docx = Path(tmp) / f"{name}.docx"
             write_cv_docx(blocks, docx, f"{blocks[0][1]} - {cv.get('target_role', 'CV')}")
@@ -865,6 +928,12 @@ def run(job: Path, write: bool) -> int:
                     made.append(out / f"{stem}{src.suffix}")
                 (out / f"{stem}.md").write_text(cv_markdown(blocks), encoding="utf-8")
                 made.append(out / f"{stem}.md")
+                for old in ("linkedin.md", "DRAFT_linkedin.md"):
+                    (out / old).unlink(missing_ok=True)
+                if cv.get("linkedin"):
+                    bad = a.blocks(False) or any(x[0] == "FAIL" and x[1].startswith("linkedin") for x in a.rows)
+                    made.append(out / f"{'DRAFT_' if bad else ''}linkedin.md")
+                    made[-1].write_text(linkedin_markdown(cv, p), encoding="utf-8")
         print(f"CV 頁數：{pages or '未核對'}")
     if write:
         if jd:

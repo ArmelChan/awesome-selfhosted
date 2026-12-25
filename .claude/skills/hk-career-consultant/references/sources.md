@@ -15,4 +15,6 @@
 | 面試避免問婚姻、家庭 | [平機會良好常規](https://www.eoc.org.hk/eoc/upload/embracepdf/EmbraceEngp1011.pdf) | 搜尋摘要，未核對最新版 |
 | 接受聘用前唔應收集身份證副本 | [私隱專員公署守則](https://www.pcpd.org.hk/english/data_privacy_law/code_of_practices/files/PCPD_HR_Booklet_Eng_AW07_Web.pdf) | 搜尋摘要，未核對最新版 |
 | 摘要 50–150 字、每份工 4–6 點、35 字內、檔名格式 | 用家原稿 / 本系統設定 | 慣例。原稿引用嘅 GitHub 頁面冇寫摘要字數同檔名格式 |
+| LinkedIn 字數上限 220 / 2,600、5 項技能 | 多個第三方指南，例如 [UConn](https://career.uconn.edu/building-a-strong-linkedin-profile/) | 搜尋摘要，未見到 LinkedIn 官方頁 |
+| 官網申請優先過 Easy Apply | 用家例子 + 求職工具商文章 | 方向一致，但冇獨立數據 |
 | 70% / 50% 申請門檻 | 本系統設定 | 未校準 |

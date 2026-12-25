@@ -40,3 +40,14 @@ projects:
     bullets:
       - text: Built a demand forecasting model in Python and SQL on public visitor data, lowering error from 14.0% to 10.5% against a same-week-last-year baseline over a 26-week holdout
         facts: [F08]
+
+linkedin:
+  headline: "Sales Operations Executive | Promoter Deployment, Monthly Settlement & Excel VBA Automation | Health & Beauty, Hong Kong"
+  about: |
+    I run sales operations across 85 pharmacy stores and 24 in-store promoters in Hong Kong.
+    I cut our month-end close from 5 working days to 3 with Excel VBA and control-total checks.
+    I also move promoter hours to where weekly sell-out is strongest.
+
+    Open to assistant manager roles in sales operations and pharmacy retail.
+  top_skills: [Promoter scheduling, Monthly settlement, Inventory control, Excel VBA, Stakeholder management]
+  facts: [F01, F02]

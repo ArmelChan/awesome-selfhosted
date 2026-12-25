@@ -1,6 +1,6 @@
 ---
 name: hk-career-consultant
-description: 香港中階 Sales / Operations / Retail 求職顧問，一站式處理 CV 撰寫、職位分析（JD 對照、應唔應該申請、落差補救）同面試準備。用家提供過往經驗、舊 CV、項目或數據分析經歷，就會整理成有出處嘅事實庫，再輸出 ATS 相容嘅 DOCX / PDF CV、職位分析同中英面試題答案。凡係提到寫 CV、改履歷、resume、JD、JobsDB / LinkedIn 職位、見工、面試、mock interview、自我介紹、點解釋離職或空窗期，或者貼一段工作經驗 / 招聘廣告，都應該用呢個 skill，即使用家冇講明要完整流程。用家提供 CV 或面試例子「訓練」系統時亦要用。
+description: 香港中階 Sales / Operations / Retail 求職顧問，一站式處理 CV 撰寫、職位分析（JD 對照、應唔應該申請、落差補救）、面試準備同 LinkedIn profile 同步。用家提供過往經驗、舊 CV、項目或數據分析經歷，就會整理成有出處嘅事實庫，再輸出 ATS 相容嘅 DOCX / PDF CV、職位分析同中英面試題答案。凡係提到寫 CV、改履歷、resume、JD、JobsDB / LinkedIn 職位、見工、面試、mock interview、自我介紹、點解釋離職或空窗期，或者貼一段工作經驗 / 招聘廣告，都應該用呢個 skill，即使用家冇講明要完整流程。用家提供 CV 或面試例子「訓練」系統時亦要用。
 ---
 
 # 香港求職顧問：CV → 職位分析 → 面試
@@ -17,6 +17,7 @@ CV 寫嘅每個數字、面試講嘅每個故事，都要指返去一條事實�
 | 只有經驗 / 舊 CV / 項目 | 建事實庫 → 通用版 CV | `references/intake.md`、`references/cv-rules.md` |
 | 經驗 + JD | 事實庫 → 職位分析 → 針對版 CV → 面試包 | 以上兩份 + `references/job-analysis.md`、`references/interview.md` |
 | 只有 JD | 先拆 JD，列出要候選人提供嘅證據 | `references/job-analysis.md` |
+| 要更新 LinkedIn | 由 CV 產生 LinkedIn 稿 | `references/linkedin.md` |
 | 就嚟見工 | 直接做面試包或者模擬面試 | `references/interview.md` |
 | 提供例子叫你學 | 抽規則、入範例庫、加回歸測試 | `references/training.md` |
 
@@ -36,6 +37,7 @@ career.py new <候選人資料夾> --job <職位 slug>
 由你負責由頭做到尾：讀晒用家畀嘅文件，拆成事實，標好角色、數字同出處。用家唔需要識填 YAML。
 
 - 冇嘅資料唔好估。數字標 `status: missing` 並喺 `ask` 寫明要問咩；CV 先用冇數字但具體嘅寫法，唔好停低成個流程。
+- 分清楚範本同本人資料。用家貼示範 CV（ABC / XYZ 公司、9XXX 電話、「示範」字眼）就問清楚係範本定係本人經歷；未確認前唔好將入面嘅數字當成佢嘅成績。
 - 角色跟事實填（led / co-led / contributed / supported）。唔清楚就填低一級再問。
 - 公司銷售額、毛利、客戶名等標 `confidential: true`，用百分比做 `public_form`。
 - 做完先一次過問最多 5 條問題，由最影響錄取機會嘅排起。用家未答都照交初稿。
@@ -68,6 +70,7 @@ career.py build <候選人資料夾>/jobs/<slug>
 | `<名>_<職位>.pdf` / `.docx` / `.md` | 上載用、可編輯版、純文字版 |
 | `jd_analysis.md` | 申請決定、要求對照、關鍵字覆蓋 |
 | `interview_pack.docx` / `.md` | 自我介紹、數字答辯表、題目答案、反問 |
+| `linkedin.md` | 有填 `linkedin:` 先會出；逐欄複製 |
 | `profile.yaml` | 叫用家保存；下次加新工作直接用 |
 
 訊息入面只需要講：申請決定同原因、仍欠嘅資料（用 `[MISSING DATA: ...]`）、下一步。唔好將整份 CV 再貼一次。
