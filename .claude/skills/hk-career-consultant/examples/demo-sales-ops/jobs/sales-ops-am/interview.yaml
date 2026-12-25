@@ -1,0 +1,130 @@
+pitch:
+  en: >
+    I run sales operations for a health and beauty distributor, covering 85 pharmacy stores and 24 promoters.
+    Two pieces of work match this role. First, I automated our month-end settlement in Excel VBA, which took closing
+    from 5 working days to 3. Second, I moved promoter hours to the stores with the strongest sell-out.
+    Before this I supervised 7 merchandisers in the field, so I know what a plan looks like on the shop floor.
+    I would like to bring both sides to your pharmacy channel.
+  zh: >
+    我而家喺一間美容保健分銷商做 sales operations，睇 85 間藥妝店同 24 個推廣員。
+    有兩件事同呢份工好貼：第一，我用 Excel VBA 將月結自動化，由 5 個工作天縮到 3 個；
+    第二，我跟每間店嘅 sell-out 重新編推廣員。之前我帶過 7 個 merchandiser 行舖，
+    所以報表同前線兩邊我都熟，想將呢套做法帶去你哋嘅藥房渠道。
+  facts: [F01, F02, F06]
+
+questions:
+  - id: I1
+    q_en: How did you shorten the month-end close, and how do you know the numbers stayed accurate?
+    q_zh: 你點樣縮短月結時間？點保證啲數冇錯？
+    why: 呢份工最重要嘅痛點。考官要分清楚你係真係改咗流程，定係只係做快咗。
+    requirements: [Q2, Q3, Q8]
+    facts: [F01]
+    answer_en: >
+      Settlement used to depend on people re-keying 6 store reports. I built VBA macros to
+      consolidate the files. The key part was a control-total check, so any mismatch showed up before Finance saw it.
+      Closing went from 5 working days to 3, based on the sign-off emails for 12 closes in each year.
+    answer_zh: >
+      以前要人手抄 6 份門市報表。我寫 VBA 將佢哋合併，最緊要係加咗 control total 核對，
+      有差額喺交 Finance 之前已經見到。結果由 5 個工作天縮到 3 個，係用兩年各 12 次月結嘅簽核電郵計出嚟。
+    followups:
+      - 如果門市改咗報表格式，個 macro 會點？
+      - Finance 當時有咩反對？你點處理？
+      - 你走咗之後邊個維護？
+    avoid: 只講寫咗 macro，冇講核對同對 Finance 嘅影響。
+  - id: I2
+    q_en: You say promoted SKUs grew 18%. How much of that was really due to your roster changes?
+    q_zh: 你話推廣貨品升咗 18%，有幾多係因為你改更表？
+    why: 測試你會唔會將相關當成因果。
+    requirements: [Q6]
+    facts: [F02]
+    answer_en: >
+      I would not claim all of it. Promotion depth changed in the same period, so 18% is the combined result.
+      What I can show is that promoter hours moved to stores with higher sell-out. If I ran it again, I would keep a
+      group of similar stores on the old roster as a comparison.
+    answer_zh: >
+      我唔會話全部係我功勞。同期促銷力度都有變，所以 18% 係合併結果。我可以證明嘅係，
+      推廣員工時的確搬咗去 sell-out 較高嘅店。再做一次，我會留一批相似嘅店用舊更表做對照。
+    followups:
+      - 你用咩準則決定邊間店加人？
+      - 被減更嘅推廣員有咩反應？
+    avoid: 講出公司實際銷售額。機密數字只講升幅。
+  - id: I3
+    q_en: This role needs hands-on Power BI. What is your experience?
+    q_zh: 呢份工要用 Power BI，你有幾熟？
+    why: 必備要求，CV 冇寫，一定會問。
+    requirements: [Q4, Q9]
+    facts: [F01, F08]
+    answer_en: >
+      I have not used Power BI at work, and I would rather say that upfront. My reporting has been in Excel and VBA, and I
+      have used SQL and Python in a personal project. [MISSING DATA: completed Power BI sample dashboard and link]
+    answer_zh: >
+      我工作上未用過 Power BI，呢點我想講清楚先。我一直用 Excel 同 VBA 做報表，個人項目用過 SQL 同 Python。
+      [MISSING DATA: 已完成嘅 Power BI 示範 dashboard 及連結]
+    followups:
+      - 你會點樣將而家份 Excel 週報搬去 Power BI？
+    avoid: 話自己「有基本認識」，但答唔到 data model 或者 DAX。
+  - id: I4
+    q_en: Tell me about managing a team in the field.
+    q_zh: 講吓你帶前線團隊嘅經驗。
+    why: 確認你真係管過人，唔係只做協調。
+    requirements: [Q6]
+    facts: [F06, F07]
+    answer_en: >
+      At my previous company I supervised 7 merchandisers. It was a new field team without a common visit
+      standard, so I introduced one checklist, and that made districts comparable. In the same role I used category sales
+      comparisons to negotiate display space, and 12 stores added it.
+      [MISSING DATA: one real example of coaching a team member and what changed]
+    answer_zh: >
+      上一份工我帶 7 個 merchandiser。隊新團隊冇統一巡舖標準，所以我定咗一張 checklist，
+      之後各區先比較到。同一份工我用品類銷售比較去傾陳列，最後有 12 間店加咗位。
+      [MISSING DATA: 一個真實嘅帶人例子，同埋之後有咩改變]
+    followups:
+      - 講一次你要處理表現唔達標嘅同事。
+    avoid: 只講團隊人數，冇講你點帶。
+  - id: I5
+    q_en: How have you handled stock issues and forecasting?
+    q_zh: 你點處理缺貨同需求預測？
+    why: 分辨工作經驗同自學經驗。
+    requirements: [Q5]
+    facts: [F03, F08]
+    answer_en: >
+      At work, I set up a weekly stock alert with supply chain for the top 40 SKUs, and campaign-week out-of-stocks fell by
+      roughly 25%. That figure is my estimate. Forecasting is from a personal project: my model reduced error from 14.0%
+      to 10.5% on a 26-week holdout. I have not owned a company forecast yet.
+    answer_zh: >
+      工作上，我同供應鏈為頭 40 個 SKU 設咗每週庫存警報，推廣期缺貨大約少咗 25%，呢個係估算。
+      預測就係個人項目：喺 26 週測試期，誤差由 14.0% 降到 10.5%。公司層面嘅預測我未主責過。
+    followups:
+      - 邊類貨品你個模型估得最差？點解？
+    avoid: 將個人項目講成公司成果。
+  - id: I6
+    q_en: Please introduce your education and how you use English and Cantonese at work.
+    q_zh: 講吓你嘅學歷，同平時點用中英文工作。
+    why: HR 首輪核對基本要求，通常即場轉語言。
+    requirements: [Q1, Q7]
+    facts: [E1, L1, L2]
+    answer_en: >
+      I have a BBA in Marketing. I use Cantonese with stores and promoters, and English for reports and emails.
+    answer_zh: 我讀 BBA Marketing。同門市、推廣員用廣東話，報告同電郵用英文。
+    followups:
+      - 即場用英文講一次最近處理過嘅問題。
+
+case_task:
+  brief: >
+    考官畀你一份 10 間店、兩週嘅銷售同更表，要你 20 分鐘內講出下週點調配 5 個推廣員。
+    先核對兩週營業日係咪一致，再排店舖優先次序，最後講明仲缺咩數據。
+  rubric:
+    - 有冇先核對數據，再落結論
+    - 有冇分開缺貨、促銷同人手三個可能原因
+    - 建議係咪具體到店舖、日子同人數
+    - 有冇講明結論嘅限制
+
+ask_them:
+  - {q: "What takes the most time in your current monthly close?", why: "確認痛點，亦帶返去你嘅強項"}
+  - {q: "How would you measure success for this role in the first six months?", why: "睇清楚期望係咪合理"}
+  - {q: "Which reports are already in Power BI and who maintains them?", why: "評估落差有幾大"}
+
+logistics:
+  - "期望人工：[MISSING DATA: 現時底薪、花紅、目標幅度]"
+  - 通知期：一個月；如果就快出花紅，先計好離職日期。
+  - 交代離職原因用一句講完，重點放喺想做嘅範疇，唔批評舊公司。

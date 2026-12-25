@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: learns-from-example
+expected_outcome: |
+  將例子變成規則，並標為暫定。
