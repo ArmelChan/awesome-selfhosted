@@ -35,6 +35,7 @@ facts: []
 #    situation: ""                          # 當時有咩問題
 #    action: ""                             # 你本人做咗咩
 #    result: ""
+#    disputed: ""                           # 幾份文件講法唔同就寫低；確認前工具唔准 CV 引用
 #    skills: []
 #    metrics:
 #      - name: ""

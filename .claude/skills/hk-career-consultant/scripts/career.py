@@ -218,7 +218,10 @@ class Profile:
             kind, item = self.index.get(i, (None, None))
             if item is None:
                 continue
-            ok.update(numbers(flat({k: v for k, v in item.items() if k not in DATES + ("metrics",)})))
+            notes = () if spoken else ("evidence", "disputed")  # provenance notes are not claims
+            ok.update(numbers(flat({k: v for k, v in item.items() if k not in DATES + ("metrics",) + notes})))
+            if kind in ("roles", "projects"):  # calendar years of a cited job are safe to quote; month numbers are not
+                ok.update({(float(str(item[k])[:4]), ""): str(item[k])[:4] for k in ("start", "end") if re.match(r"\d{4}-", str(item.get(k)))})
             parent = self.get(item.get("role"), "roles", "projects") if kind == "facts" else None
             if parent:
                 ok.update(numbers(flat({k: v for k, v in parent.items() if k not in DATES})))
@@ -267,6 +270,8 @@ def check_profile(p: Profile, a: Audit):
             a.fail(where, "[MISSING DATA: contribution]，要填 led / co-led / contributed / supported")
         if not f.get("action"):
             a.fail(where, "[MISSING DATA: action]")
+        if f.get("disputed"):
+            a.warn(where, f"文件互相矛盾，未確認前唔可以用：{f['disputed']}")
         for m in p.metrics(f):
             name = f"{where} · {m.get('name', '?')}"
             if m.get("status") not in ("verified", "estimated", "missing"):
@@ -563,6 +568,8 @@ def check_cv(cv, p: Profile, jd, a: Audit):
                     if not f:
                         a.fail(where, f"事實 {i} 唔存在")
                         continue
+                    if f.get("disputed"):
+                        a.fail(where, f"{i} 未確認：{f['disputed']}")
                     if f.get("role") != ref:
                         a.fail(where, f"{i} 屬於 {f.get('role')}，唔可以擺喺 {ref}")
                     verb = re.sub(r"[^a-z-]", "", (t.split() or [""])[0].lower())
@@ -645,10 +652,11 @@ def cv_blocks(cv, p: Profile):
 
 def check_leftovers(blocks, a: Audit):
     """Names, employers and dates come from the profile, so bullets alone do not cover every placeholder."""
-    for k, v in blocks:
-        for m in PLACEHOLDER.finditer(flat(v)):
-            if k not in ("p", "bullet"):  # summary and bullets are already checked in place
-                a.fail("cv", f"仲有待補資料：{m.group(0)}")
+    seen = " ".join(r[2] for r in a.rows)  # summary and bullets are already reported in place
+    for m in PLACEHOLDER.finditer(" ".join(flat(v) for _, v in blocks)):
+        if m.group(0) not in seen:
+            a.fail("cv", f"仲有待補資料：{m.group(0)}")
+            seen += m.group(0)
 
 
 def cv_markdown(blocks):
@@ -799,7 +807,7 @@ def number_defence(p, used):
             if not shown:
                 continue
             calc = f"{m['from']} → {m['to']}" if m.get("from") and m.get("to") and not m.get("confidential") else ""
-            state = {"verified": "已核實", "estimated": "估算，要講明"}[m["status"]] if m.get("status") in ("verified", "estimated") else "?"
+            state = {"verified": "有紀錄可查", "estimated": "估算，要講明"}[m["status"]] if m.get("status") in ("verified", "estimated") else "?"
             rows.append([i, m.get("name"), shown, calc or "—", m.get("basis"), state + ("；原數機密，唔好講" if m.get("confidential") else "")])
     return rows
 

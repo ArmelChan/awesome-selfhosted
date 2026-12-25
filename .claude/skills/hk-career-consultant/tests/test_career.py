@@ -92,6 +92,14 @@ def test_start_month_does_not_license_a_number(case, capsys):
     expect_fail(case, capsys, "「3」")
 
 
+def test_cited_job_licenses_its_years_but_not_months(case, capsys):
+    q = {"facts": ["R2"], "answer_en": "I left in 2021.", "answer_zh": ""}
+    edit(job(case) / "interview.yaml", lambda d: d["questions"][3].update(q))
+    assert result(case, capsys)[0] == 0
+    edit(job(case) / "interview.yaml", lambda d: d["questions"][3].update(answer_en="I led 3 regions until 2021."))
+    expect_fail(case, capsys, "「3」")
+
+
 def test_fact_cannot_move_between_roles(case, capsys):
     edit(job(case) / "cv.yaml", lambda d: d["experience"][1]["bullets"][0].update(facts=["F01"]))
     expect_fail(case, capsys, "屬於 R1")
@@ -177,9 +185,25 @@ def test_number_units():
     assert not career.numbers("B2B in Q4")
 
 
+def test_disputed_fact_cannot_be_used(case, capsys):
+    edit(case / "profile.yaml", lambda d: d["facts"][5].update(disputed="two CVs name different employers"))
+    expect_fail(case, capsys, "two CVs name different employers")
+
+
 def test_placeholder_employer_blocks_final_cv(case, capsys):
     edit(case / "profile.yaml", lambda d: d["roles"][0].update(company="[MISSING DATA: employer]"))
     expect_fail(case, capsys, "employer")
+
+
+def test_placeholder_language_level_blocks_final_cv(case, capsys):
+    edit(case / "profile.yaml", lambda d: d["languages"][1].update(level="[MISSING DATA: level]"))
+    expect_fail(case, capsys, "MISSING DATA: level")
+
+
+def test_number_in_a_provenance_note_is_not_a_source(case, capsys):
+    edit(case / "profile.yaml", lambda d: d["facts"][4].update(evidence="see file 77"))
+    bullet(case, "Ran daily price and promotion checks across 77 channels", n=4)
+    expect_fail(case, capsys, "「77」")
 
 
 def test_years_claim_is_computed_from_dates(case, capsys):
