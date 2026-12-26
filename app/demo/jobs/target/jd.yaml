@@ -1,0 +1,95 @@
+job:
+  company: Victoria Demo Health Group
+  title: Assistant Sales Operations Manager
+  source: Fictional JD written for this demo
+  captured: 2026-12-23
+
+text: |
+  Assistant Sales Operations Manager
+  You will own sales reporting and promoter deployment for our pharmacy channel.
+  Requirements:
+  - Degree holder in Business or related discipline
+  - Minimum 5 years of experience in sales operations, trade marketing or retail
+  - Strong MS Excel skills; VBA is preferred
+  - Hands-on experience in Power BI dashboards
+  - Experience in inventory control and demand forecasting
+  - Proven people management experience
+  - Fluent Cantonese and English
+  - Knowledge of SAP is an advantage
+  You will work closely with Finance to shorten the monthly closing cycle.
+
+rationale: >
+  核心要求（銷售營運、月結、推廣員調配）有直接事例支持。主要落差係 Power BI 同 SAP：
+  前者係必備，投遞前應做一個公開數據 dashboard 作實證；後者只屬加分，照直講未用過。
+
+problems:
+  - problem: 月結太慢，Sales 同 Finance 對數有摩擦
+    basis: work closely with Finance to shorten the monthly closing cycle
+    confidence: 高
+  - problem: 推廣員調配未必跟到門市銷售
+    basis: own sales reporting and promoter deployment
+    confidence: 中
+
+requirements:
+  - id: Q1
+    quote: Degree holder in Business or related discipline
+    type: must
+    match: strong
+    evidence: [E1]
+  - id: Q2
+    quote: Minimum 5 years of experience in sales operations, trade marketing or retail
+    type: must
+    weight: 2
+    match: strong
+    evidence: [R1, R2]
+    min_years: 5
+    count_roles: [R1, R2]
+  - id: Q3
+    quote: Strong MS Excel skills
+    type: must
+    weight: 2
+    keywords: [Excel]
+    match: strong
+    evidence: [F01, F02]
+  - id: Q4
+    quote: Hands-on experience in Power BI dashboards
+    type: must
+    weight: 2
+    keywords: [Power BI]
+    match: none
+    gap_plan: 照直講未喺工作用過；投遞前用公開數據砌一頁 dashboard，面試帶埋講解取捨。做好之後先可以加入事實庫同 CV。
+  - id: Q5
+    quote: Experience in inventory control and demand forecasting
+    type: must
+    keywords: [inventory control, demand forecasting]
+    match: partial
+    evidence: [F03, F08]
+    gap_plan: 庫存有工作經驗；預測只做過個人項目，要講清楚唔係公司預測。
+  - id: Q6
+    quote: Proven people management experience
+    type: must
+    match: strong
+    evidence: [F06, F02]
+  - id: Q7
+    quote: Fluent Cantonese and English
+    type: must
+    blocker: true
+    match: strong
+    evidence: [L1, L2]
+  - id: Q8
+    quote: VBA is preferred
+    type: nice
+    keywords: [VBA]
+    match: strong
+    evidence: [F01]
+  - id: Q9
+    quote: Knowledge of SAP is an advantage
+    type: nice
+    keywords: [SAP]
+    match: none
+    gap_plan: 講明未用過 SAP，用 ERP 測試同寫使用指引嘅經驗說明上手方法。
+
+unknowns:
+  - 直屬團隊有幾多人？係直接管理定係跨部門協調？
+  - Power BI 係自己砌報表，定係用現成 dashboard？
+  - 花紅計法同試用期長短？

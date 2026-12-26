@@ -3,3 +3,12 @@
 /.claude/skills/hk-career-consultant/examples/user-*/
 /.claude/skills/hk-career-consultant/examples/**/out/
 __pycache__/
+
+# Web app: only the fictional demo data may be committed. Real profiles and exports stay on the user's machine.
+/app/dist/
+/app/node_modules/
+/app/**/*.yaml
+/app/**/*.yml
+/app/**/linkedin.md
+/app/**/interview_pack.md
+!/app/demo/**/*.yaml
