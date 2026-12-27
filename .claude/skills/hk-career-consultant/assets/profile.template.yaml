@@ -1,0 +1,66 @@
+# 事實庫：一個人一份，所有 CV 同面試答案都由呢度攞數。
+# 每次有新工作、新項目就加 fact；唔好直接喺 CV 加料。
+person:
+  name: ""            # 英文全名，會用嚟做檔名
+  name_zh: ""
+  phone: ""           # 要加引號
+  email: ""
+  location: "Hong Kong"
+  linkedin: ""
+  availability: ""    # 例如 "1 month's notice"
+  availability_zh: ""
+
+# 出中文 CV 先需要：title / company / context / name / institution / level 都可以加 _zh 版本。
+roles: []
+#  - id: R1
+#    title: Sales Operations Executive      # 合約上嘅正式職銜，唔可以改
+#    title_market: ""                       # 正式職銜太冷門先填，會以括號附喺後面
+#    company: ""
+#    context: ""                            # 一句：賣咩、客群、店數、團隊人數
+#    start: 2021-03
+#    end: present
+#    omit_reason: ""                        # CV 刻意唔列呢份工先填
+
+projects: []
+#  - id: P1
+#    name: ""
+#    context: "Personal project"            # 個人項目要寫明，唔好當公司成果
+#    start: 2024-01
+#    end: 2024-06
+
+facts: []
+#  - id: F01
+#    role: R1                               # 屬於邊份工或者邊個項目
+#    contribution: led                      # led / co-led / contributed / supported
+#    situation: ""                          # 當時有咩問題
+#    action: ""                             # 你本人做咗咩
+#    result: ""
+#    disputed: ""                           # 幾份文件講法唔同就寫低；確認前工具唔准 CV 引用
+#    skills: []
+#    metrics:
+#      - name: ""
+#        value: "40%"
+#        from: "5 working days"             # 有前後數就填，工具會重新計一次
+#        to: "3 working days"
+#        kind: pct_change                   # pct_change / pp；冇前後數就刪走呢行
+#        period: ""
+#        basis: ""                          # 數字點計、來自邊份紀錄
+#        status: verified                   # verified / estimated / missing
+#        confidential: false                # true = 原數永遠唔會出現喺 CV
+#        public_form: ""                    # 機密數字嘅對外講法，例如 "+18% YoY"
+#        ask: ""                            # status: missing 時，要問候選人嘅問題
+
+skills: []
+#  - {name: Excel VBA, aliases: [VBA], level: advanced, evidence: [F01]}
+
+education: []
+#  - {id: E1, name: "", institution: "", year: 2016}
+
+certifications: []
+#  - {id: C1, name: "", institution: "", year: 2022}
+
+languages: []
+#  - {id: L1, name: Cantonese, name_zh: 廣東話, level: Native, level_zh: 母語}
+
+gaps: []
+#  - {start: 2020-02, end: 2020-10, reason: Full-time study, reason_zh: 全日制進修, show_in_cv: true}

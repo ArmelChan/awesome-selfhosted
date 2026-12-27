@@ -1,0 +1,151 @@
+person:
+  name: Sam Demo
+  name_zh: 示範森
+  phone: "+852 5550 0000"
+  email: sam.demo@example.com
+  location: Hong Kong
+  linkedin: linkedin.com/in/example-sam-demo
+  availability: 1 month's notice
+  availability_zh: 一個月通知
+
+roles:
+  - id: R1
+    title: Sales Operations Executive
+    company: Harbour Demo Beauty Distribution
+    context: Health and beauty distributor supplying 2 pharmacy chains across 85 Hong Kong stores, with 24 in-store promoters
+    start: 2021-04
+    end: present
+  - id: R2
+    title: Trade Field Officer
+    title_market: Retail Sales Supervisor
+    company: Kowloon Demo Consumer Goods
+    context: FMCG importer covering 30 supermarket and pharmacy accounts
+    start: 2018-07
+    end: 2021-03
+
+projects:
+  - id: P1
+    name: Hong Kong Retail Footfall Forecasting Model
+    context: Personal project
+    start: 2024-02
+    end: 2024-08
+
+facts:
+  - id: F01
+    role: R1
+    contribution: led
+    situation: Month-end settlement relied on staff re-keying 6 store reports by hand
+    action: Built Excel VBA macros and a control-total check to consolidate the 6 reports
+    result: Settlement closed earlier and mismatches were caught before Finance review
+    skills: [Excel VBA, Monthly settlement]
+    metrics:
+      - name: Month-end close time
+        value: "40%"
+        from: "5 working days"
+        to: "3 working days"
+        kind: pct_change
+        period: 2023 versus 2022 average
+        basis: Settlement sign-off emails, 12 closes in each year
+        status: verified
+  - id: F02
+    role: R1
+    contribution: led
+    situation: Promoter shifts were spread evenly regardless of store sales
+    action: Reallocated 24 promoters across 85 stores using weekly sell-out data by store and SKU
+    result: More promoter hours went to stores with higher sell-out
+    skills: [Promoter scheduling, Sales analysis]
+    metrics:
+      - name: Sell-out value of promoted SKUs
+        value: "HK$14.2M"
+        from: "HK$12.0M"
+        period: FY2024 versus FY2023
+        basis: Retailer sell-out reports, promoted SKUs only; promotion depth also changed, so not all growth is due to rostering
+        status: verified
+        confidential: true
+        public_form: 18% year on year
+  - id: F03
+    role: R1
+    contribution: co-led
+    situation: Out-of-stocks during campaigns were only discovered after store complaints
+    action: Set up a weekly stock alert with the supply chain team covering the top 40 SKUs
+    result: Fewer out-of-stock cases during campaign weeks
+    skills: [Inventory control, Stakeholder management]
+    metrics:
+      - name: Campaign-week out-of-stock cases
+        value: "25%"
+        period: 2024
+        basis: Candidate's recollection of the weekly alert log; log not yet rechecked
+        status: estimated
+  - id: F04
+    role: R1
+    contribution: supported
+    situation: Company replaced its order system
+    action: Tested order and pricing workflows and wrote user guides for the ERP migration
+    result: Sales team trained before go-live
+    skills: [ERP, SOP documentation]
+    metrics:
+      - name: Users trained
+        status: missing
+        ask: ERP 上線前你培訓過幾多位同事？有冇簽到表？
+  - id: F05
+    role: R1
+    contribution: led
+    situation: Price errors on the retailer e-commerce sites
+    action: Ran a daily price and promotion check across 3 e-commerce channels
+    result: Errors were raised with retailers on the same day
+    skills: [E-commerce pricing]
+  - id: F06
+    role: R2
+    contribution: led
+    situation: New field team without a common visit standard
+    action: Supervised 7 merchandisers and introduced a store visit checklist
+    result: Visits became comparable between districts
+    skills: [Team supervision, Visual merchandising]
+  - id: F07
+    role: R2
+    contribution: led
+    situation: Annual shelf-space review with key accounts
+    action: Negotiated secondary display space using category sales comparisons
+    result: Additional displays confirmed
+    skills: [Negotiation, Key account management]
+    metrics:
+      - name: Stores with added display space
+        value: "12 stores"
+        period: 2020
+        basis: Signed display agreements
+        status: verified
+  - id: F08
+    role: P1
+    contribution: led
+    situation: Wanted to test whether public data can predict busy retail weeks
+    action: Cleaned public visitor-arrival data in Python and SQL, then compared a regression model with a same-week-last-year baseline
+    result: Documented where the model beat the baseline and where it failed
+    skills: [Python, SQL, Forecasting]
+    metrics:
+      - name: Mean absolute percentage error
+        value: "3.5 percentage points"
+        from: "14.0%"
+        to: "10.5%"
+        kind: pp
+        period: 26-week holdout
+        basis: Holdout results in the project notebook
+        status: verified
+
+skills:
+  - {name: Excel VBA, aliases: [VBA], evidence: [F01]}
+  - {name: Excel (Pivot Table), aliases: [Pivot Table], evidence: [F02]}
+  - {name: SQL, evidence: [F08]}
+  - {name: Python, evidence: [F08]}
+  - {name: ERP, evidence: [F04]}
+  - {name: Promoter scheduling, evidence: [F02]}
+  - {name: Inventory control, evidence: [F03]}
+  - {name: Monthly settlement, evidence: [F01]}
+  - {name: Stakeholder management, evidence: [F03]}
+
+education:
+  - {id: E1, name: BBA in Marketing, institution: Demo University of Hong Kong, year: 2018}
+
+languages:
+  - {id: L1, name: Cantonese, name_zh: 廣東話, level: Native, level_zh: 母語, use: stores and promoters}
+  - {id: L2, name: English, name_zh: 英語, level: Professional working proficiency, level_zh: 工作應用, use: reports and emails}
+  - {id: L3, name: Mandarin, name_zh: 普通話, level: Professional working proficiency, level_zh: 工作應用}

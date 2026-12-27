@@ -1,0 +1,28 @@
+job:
+  company: ""
+  title: ""
+  source: ""          # JobsDB / LinkedIn / 獵頭 / 公司網站
+  captured: ""        # 抄低 JD 嘅日期
+
+text: |
+  貼上 JD 全文，一字不改。
+
+rationale: ""         # 2–4 句：點解建議申請 / 暫緩
+
+problems: []
+#  - {problem: "", basis: "JD 原句", confidence: 高 / 中 / 低}
+
+requirements: []
+#  - id: Q1
+#    quote: ""                 # JD 原文，一字不改，工具會核對
+#    type: must                # must / nice
+#    weight: 1                 # 重要嘅可以用 2
+#    blocker: false            # 牌照、工作簽證、必需語言等，冇就唔會請
+#    keywords: []              # 用 JD 原本字眼
+#    match: strong             # strong / partial / none
+#    evidence: [F01]           # 可以引用 F / R / P / E / C / L 開頭嘅 ID
+#    min_years: 5              # 有年資要求先填，工具會按 count_roles 計
+#    count_roles: [R1]
+#    gap_plan: ""              # partial / none 必填：面試點答、點補
+
+unknowns: []                   # 申請前要問獵頭或者 HR 嘅事

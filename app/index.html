@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-Hant-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- connect-src 'none': the browser itself refuses any attempt by this page to send data out. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>CV 工作台</title>
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div id="app">
+  <header class="bar">
+    <h1 class="brand"><span class="stroke">CV</span> 工作台</h1>
+    <div id="mode" class="mode"></div>
+    <div id="actions" class="actions"></div>
+  </header>
+  <nav id="tabs" class="tabs" role="tablist" aria-label="步驟"></nav>
+  <main id="main" tabindex="-1"></main>
+</div>
+<div id="print-root" aria-hidden="true"></div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<noscript>呢個工具要開啟 JavaScript 先用得。</noscript>
+<script src="vendor/yaml.min.js"></script>
+<script src="js/core.js"></script>
+<script src="js/yaml-io.js"></script>
+<script src="js/draft.js"></script>
+<script src="js/match.js"></script>
+<script src="js/store.js"></script>
+<script src="js/demo-data.js"></script>
+<script src="js/ui.js"></script>
+</body>
+</html>

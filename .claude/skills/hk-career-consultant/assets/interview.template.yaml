@@ -1,0 +1,26 @@
+pitch:
+  en: ""              # 60 秒內
+  zh: ""              # 廣東話口語
+  facts: []
+
+questions: []
+#  - id: I1
+#    q_en: ""
+#    q_zh: ""
+#    why: ""                   # 考官想驗證嘅嘢
+#    requirements: [Q1]
+#    facts: [F01]
+#    answer_en: ""             # STAR，90 秒內
+#    answer_zh: ""
+#    followups: []
+#    avoid: ""
+#    allow_numbers: []         # 將來計劃嘅數字，例如 [30, 60, 90]；過往成果唔可以放呢度
+
+case_task:
+  brief: ""
+  rubric: []
+
+ask_them: []
+#  - {q: "", why: ""}
+
+logistics: []                  # 期望人工、通知期、花紅結算日、文件；未知就寫 [MISSING DATA: ...]
