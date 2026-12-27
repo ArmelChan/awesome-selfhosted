@@ -24,7 +24,9 @@ cd app && npm install && npm run dev
 
 ## 放上 Vercel
 
-喺 Vercel 匯入 repo，**Root Directory 揀 `app`**，其他設定唔使改。`vercel.json` 已經設好純靜態輸出、禁止對外連線同 `noindex`。
+線上版：<https://hk-cv-workbench.vercel.app>（虛構示範資料）。由指定 commit 手動部署，之後 push 唔會自動更新。
+
+自己部署：喺 Vercel 匯入 repo，**Root Directory 揀 `app`**，其他設定唔使改。`vercel.json` 已經設好純靜態輸出、禁止對外連線同 `noindex`。
 部署上去嘅只有程式同虛構示範資料。每個訪客嘅資料留喺佢自己嘅瀏覽器。
 
 ## 用法
